@@ -71,7 +71,7 @@ main{position:relative;z-index:1;padding:clamp(24px,6vw,72px) 14px 40px;display:
 .deco{position:absolute;pointer-events:none;z-index:0;height:auto;user-select:none;-webkit-user-drag:none}
 .deco.bl{left:0;bottom:0;height:min(48%,440px);width:auto;max-width:34%;object-fit:cover;object-position:100% 0}
 .deco.br{right:0;bottom:0;height:min(54%,480px);width:auto;max-width:30%;object-fit:cover;object-position:0 0}
-.card .deco{opacity:.85}.det .deco.bl,.det .deco.br{height:min(34%,300px);opacity:.7}.rsvp .deco.bl,.rsvp .deco.br{opacity:.5}
+.card .deco{opacity:.85}.det{justify-content:space-between}.det .orn{margin:0 auto 26px}.det .grp+.grp{margin-top:34px}.rsvp .deco.bl,.rsvp .deco.br{opacity:.5}
 .deco.tl{left:0;top:0;width:min(26%,160px)}
 .deco.tr{right:0;top:0;width:min(26%,160px);transform:scaleX(-1)}
 .emb{color:var(--paper);filter:drop-shadow(-1px -1px .4px rgba(255,255,255,.95)) drop-shadow(1.4px 2px 1.4px rgba(105,85,55,.3))}
@@ -87,7 +87,7 @@ h2{margin:0;font:400 clamp(36px,8vw,48px)/1.05 "Pinyon Script",cursive;color:var
 .date .side{border-block:1px solid var(--line);padding:6px 0;font-size:16px;font-style:italic}
 .date .day{font:300 58px/1 "Cormorant Garamond",serif}
 .date .mon{font-size:15px;color:var(--soft);font-style:italic}
-.portrait{position:relative;width:min(78%,320px);margin:56px auto 8px;aspect-ratio:3/4}
+.portrait{position:relative;width:min(74%,290px);margin:56px auto 8px;aspect-ratio:3/4}
 .portrait .ph{position:absolute;left:7.3%;top:5.5%;width:85.4%;height:89%;border-radius:50%;overflow:hidden;box-shadow:inset 0 0 18px rgba(0,0,0,.4)}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;filter:sepia(.18) brightness(1.12) contrast(1.04);display:block}
 .portrait svg{position:absolute;inset:-6% -8%;width:116%;height:112%;overflow:visible}
@@ -154,6 +154,7 @@ input:focus,textarea:focus{outline:none;background:rgba(255,255,255,.85);box-sha
 .sign{margin:30px 0 0;font:400 32px/1 "Pinyon Script",cursive}
 .again{background:none;border:0;color:#d8ccb2;font:italic 17px "Cormorant Garamond",serif;cursor:pointer;min-height:44px;padding:0 12px;opacity:.8}
 .again:focus-visible{outline:2px solid var(--gold2)}
+@media(min-width:601px){.prog li{padding-bottom:26px}.venue{padding:30px 18px 20px}.det .grp+.grp{margin-top:44px}}
 @media(max-width:600px){.venues{grid-template-columns:1fr}.opts.three{grid-template-columns:1fr 1fr 1fr}.deco.bl,.deco.br{opacity:.45}.date .day{font-size:48px}.prog time{font-size:25px}.prog li{grid-template-columns:4.4em 16px minmax(0,1fr);gap:10px}.prog li:not(:last-child)::after{left:calc(4.4em + 10px + 7.5px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}}
 </style>
@@ -210,7 +211,7 @@ input:focus,textarea:focus{outline:none;background:rgba(255,255,255,.85);box-sha
   <div class="gate">
     <div class="inside" aria-hidden="true">
       <div class="glow"></div>
-      <img class="deco bl" src="img/lily-left.webp" alt=""><img class="deco br" src="img/lily-right.webp" alt=""><img class="deco tl" src="img/sprig.webp" alt=""><img class="deco tr" src="img/sprig.webp" alt="">
+      <img class="deco bl" src="img/lily-left.webp" alt=""><img class="deco br" src="img/lily-right.webp" alt="">
       <div class="in-t">
         <div class="pre">Ju jeni të ftuar</div>
         <div class="nm">Elira <span>&amp;</span> Dren</div>
@@ -232,8 +233,8 @@ input:focus,textarea:focus{outline:none;background:rgba(255,255,255,.85);box-sha
   <article class="card rv" id="card" tabindex="-1">
     <img class="deco bl" src="img/lily-left.webp" alt="">
     <img class="deco br" src="img/lily-right.webp" alt="">
-    <img class="deco tl" src="img/sprig.webp" alt="">
-    <img class="deco tr" src="img/sprig.webp" alt="">
+    
+    
 
     <p class="pre">Me bekimin e familjeve tona</p>
     <h1>Elira <span class="amp">&amp;</span> Dren</h1>
@@ -284,10 +285,9 @@ input:focus,textarea:focus{outline:none;background:rgba(255,255,255,.85);box-sha
 
   <!-- details -->
   <article class="card det rv">
-    <img class="deco tl" src="img/sprig.webp" alt="">
-    <img class="deco tr" src="img/sprig.webp" alt="">
-    <img class="deco bl" src="img/lily-left.webp" alt="">
-    <img class="deco br" src="img/lily-right.webp" alt="">
+    
+    
+    <div class="grp">
     <h2>Programi i ditës</h2>
     <p class="sub">Një ditë që do ta kujtojmë përgjithmonë, së bashku me ju</p>
     <ol class="prog">
@@ -296,7 +296,8 @@ input:focus,textarea:focus{outline:none;background:rgba(255,255,255,.85);box-sha
       <li><time>19:00</time><i></i><div><b>Darka &amp; vallja e parë</b><span>Salla e Liqenit</span></div></li>
       <li><time>23:00</time><i></i><div><b>Prerja e tortës</b><span>një çast i ëmbël për të gjithë</span></div></li>
     </ol>
-
+    </div>
+    <div class="grp">
     <svg class="orn" aria-hidden="true" viewBox="0 0 150 24"><use href="#ornament"/></svg>
     <h2>Vendet</h2>
     <div class="venues">
@@ -317,13 +318,15 @@ input:focus,textarea:focus{outline:none;background:rgba(255,255,255,.85);box-sha
         <a class="lnk" href="https://www.google.com/maps/search/?api=1&amp;query=Salla+e+Liqenit" target="_blank" rel="noopener">Shiko në hartë</a>
       </div>
     </div>
-
+    </div>
+    <div class="grp">
     <svg class="orn" aria-hidden="true" viewBox="0 0 150 24"><use href="#ornament"/></svg>
     <div class="info">
       <div>
         <h3>Dhuratat</h3>
         <p>Prania juaj është dhurata më e bukur. Për kë dëshiron, në sallë do të ketë një kuti për urime.</p>
       </div>
+    </div>
     </div>
   </article>
 
