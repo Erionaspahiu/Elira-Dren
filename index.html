@@ -64,14 +64,14 @@ html.locked{overflow:hidden}
 /* ---------- suite ---------- */
 main{position:relative;z-index:1;padding:clamp(24px,6vw,72px) 14px 40px;display:grid;justify-items:center;gap:28px}
 .pages{display:grid;grid-template-columns:min(100%,620px);grid-template-rows:1fr auto 1fr auto;gap:clamp(40px,7vw,80px);width:100%;justify-content:center}
-.card{position:relative;width:100%;display:flex;flex-direction:column;justify-content:center;background:var(--grain),linear-gradient(180deg,#f7f3ea,#efe8da);border-radius:4px;box-shadow:0 40px 80px rgba(0,0,0,.5),0 4px 14px rgba(0,0,0,.3);padding:clamp(56px,10vw,84px) clamp(24px,8vw,64px) clamp(48px,8vw,72px);text-align:center;overflow:hidden}
+.card{position:relative;width:100%;display:flex;flex-direction:column;justify-content:flex-start;background:var(--grain),linear-gradient(180deg,#f7f3ea,#efe8da);border-radius:4px;box-shadow:0 40px 80px rgba(0,0,0,.5),0 4px 14px rgba(0,0,0,.3);padding:clamp(44px,7vw,62px) clamp(24px,8vw,64px) clamp(48px,8vw,72px);text-align:center;overflow:hidden}
 .card::before{content:"";position:absolute;inset:14px;border:1px solid var(--line);pointer-events:none}
 .card::after{content:"";position:absolute;inset:19px;border:.5px solid rgba(181,154,98,.3);pointer-events:none}
 .card>*:not(.deco){position:relative;z-index:1}
 .deco{position:absolute;pointer-events:none;z-index:0;height:auto;user-select:none;-webkit-user-drag:none}
 .deco.bl{left:0;bottom:0;height:min(48%,440px);width:auto;max-width:34%;object-fit:cover;object-position:100% 0}
 .deco.br{right:0;bottom:0;height:min(54%,480px);width:auto;max-width:30%;object-fit:cover;object-position:0 0}
-.card .deco{opacity:.85}.rsvp .deco.bl,.rsvp .deco.br{opacity:.5}
+.card .deco{opacity:.85}.det .deco.bl,.det .deco.br{height:min(34%,300px);opacity:.7}.rsvp .deco.bl,.rsvp .deco.br{opacity:.5}
 .deco.tl{left:0;top:0;width:min(26%,160px)}
 .deco.tr{right:0;top:0;width:min(26%,160px);transform:scaleX(-1)}
 .emb{color:var(--paper);filter:drop-shadow(-1px -1px .4px rgba(255,255,255,.95)) drop-shadow(1.4px 2px 1.4px rgba(105,85,55,.3))}
@@ -104,8 +104,8 @@ h2{margin:0;font:400 clamp(36px,8vw,48px)/1.05 "Pinyon Script",cursive;color:var
 .band q{display:block;font:italic 300 clamp(24px,4.6vw,38px)/1.25 "Cormorant Garamond",serif;max-width:22em;margin:0 auto;quotes:"“" "”"}
 .band small{display:block;margin-top:10px;font:400 26px "Pinyon Script",cursive;color:var(--gold2)}
 
-.prog{list-style:none;margin:28px auto 0;padding:0;max-width:440px;text-align:left}
-.prog li{display:grid;grid-template-columns:5.2em 18px minmax(0,1fr);gap:14px;align-items:start;padding-bottom:22px;position:relative}
+.prog{list-style:none;margin:22px auto 0;padding:0;max-width:440px;text-align:left}
+.prog li{display:grid;grid-template-columns:5.2em 18px minmax(0,1fr);gap:14px;align-items:start;padding-bottom:16px;position:relative}
 .prog time{font:300 30px/1 "Cormorant Garamond",serif;text-align:right;white-space:nowrap;font-variant-numeric:lining-nums}
 .prog i{width:11px;height:11px;margin:9px auto 0;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(181,154,98,.18)}
 .prog li:not(:last-child)::after{content:"";position:absolute;left:calc(5.2em + 14px + 8.5px);top:26px;bottom:2px;width:1px;background:var(--line)}
@@ -283,17 +283,17 @@ input:focus,textarea:focus{outline:none;background:rgba(255,255,255,.85);box-sha
   </figure>
 
   <!-- details -->
-  <article class="card rv">
+  <article class="card det rv">
     <img class="deco tl" src="img/sprig.webp" alt="">
     <img class="deco tr" src="img/sprig.webp" alt="">
+    <img class="deco bl" src="img/lily-left.webp" alt="">
+    <img class="deco br" src="img/lily-right.webp" alt="">
     <h2>Programi i ditës</h2>
     <p class="sub">Një ditë që do ta kujtojmë përgjithmonë, së bashku me ju</p>
     <ol class="prog">
-      <li><time>15:30</time><i></i><div><b>Mbërritja e të ftuarve</b><span>pije freskuese në kopsht</span></div></li>
       <li><time>16:00</time><i></i><div><b>Ceremonia e kurorëzimit</b><span>Kopshti i Trëndafilave</span></div></li>
       <li><time>17:30</time><i></i><div><b>Koktej &amp; fotografi</b><span>në terrasën me pamje nga liqeni</span></div></li>
-      <li><time>19:00</time><i></i><div><b>Darka festive</b><span>Salla e Liqenit</span></div></li>
-      <li><time>21:00</time><i></i><div><b>Vallja e parë</b><span>dhe nata e vallëzimit fillon</span></div></li>
+      <li><time>19:00</time><i></i><div><b>Darka &amp; vallja e parë</b><span>Salla e Liqenit</span></div></li>
       <li><time>23:00</time><i></i><div><b>Prerja e tortës</b><span>një çast i ëmbël për të gjithë</span></div></li>
     </ol>
 
